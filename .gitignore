@@ -1,0 +1,8 @@
+# Private original source data
+*.xlsx
+*.xls
+*.xlsm
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
