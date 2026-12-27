@@ -1,37 +1,51 @@
-MIS Analysis
-Financial and operational analysis of management information system (MIS) data for a resource-based services business. The project uses exploratory data analysis, statistical inference and predictive modelling to identify business risks, evaluate performance and support data-driven decisions.
-Project Objectives
-- Evaluate revenue, resource costs, gross margin and budget variance.
-- Identify profitable customers, customer concentration and loss-making assignments.
-- Analyse resource utilization and attendance data quality.
-- Investigate invoice issuance delays and historical delay patterns.
-- Test hypotheses about utilization, profitability and invoice delays.
-- Segment customers using transparent financial, invoicing and data-quality review rules.
-- Assess the feasibility of predicting invoice issuance delays and customer payment delays.
-- Compare gross margin forecasting methods against simple historical benchmarks.
-- Design a prospective A/B experiment to evaluate improvements in the invoicing process.
-Methodology
-1. Data understanding and preprocessing: Data quality checks, missing-value handling, duplicate assessment, date conversion and financial reconciliation.
-2. Exploratory data analysis: Financial trends, profitability, outliers, customer concentration and operational metrics.
-3. Feature engineering: Customer-month aggregation, weighted utilization, invoice-delay indicators and historical lag features.
-4. Statistical analysis: Descriptive statistics, Pareto analysis, customer-cluster bootstrap, Spearman rank correlation, paired sign test and Holm adjustment.
-5. Predictive modelling: Logistic Regression for exploratory invoice-delay prediction; persistence, historical mean and Ridge Regression for gross margin forecasting.
-6. Model evaluation: Chronological validation using Brier score, average precision and ROC-AUC where applicable, and MAE, RMSE and WAPE for forecasting.
-7. Business recommendations: Interpret results, prioritize exceptions and identify opportunities for further analysis.
-Key Findings
-- Gross margin fell below the reported budget despite a higher margin percentage.
-- Profit contribution was concentrated among a small number of customers, while profitable accounts also contained loss-making assignments.
-- Invoice issuance delays and incomplete attendance records highlighted opportunities for operational review.
-- The exploratory hypothesis tests did not establish statistically significant relationships or changes at the 5% level.
-- Persistence outperformed Ridge Regression on the selected forecasting error metric.
-- Invoice-delay classification requires further validation. Actual payment-delay prediction requires linked invoice due dates and payment receipts.
-- A/B testing was designed as a future experiment; no randomized intervention was conducted.
-Repository Structure
-Mis_analysis/
-├── README.md
-├── MIS_Objective_Wise_Statistical_Analysis.ipynb
-└── MIS_Project_Objective_Wise_Business_Report.docx
-- [Jupyter Notebook](MIS_Objective_Wise_Statistical_Analysis.ipynb): Complete objective-wise analysis, visualizations, statistical tests and model evaluation.
-- [Project Report](MIS_Project_Objective_Wise_Business_Report.docx): Business context, methodology, results, interpretations, limitations and actionable recommendations.
-Technologies Used
-Python, Pandas, NumPy, Matplotlib, SciPy, scikit-learn, openpyxl and Jupyter Notebook.
+# Financial & Operational MIS Analysis
+
+An objective-wise study of management information system (MIS) data for a resource-based services business, covering financial performance, statistical inference and predictive feasibility.
+
+## Objectives and methods
+
+| Objective | Approach |
+| --- | --- |
+| Financial performance | Revenue, resource cost, weighted gross margin and budget variance |
+| Customer profitability | Pareto analysis and margin erosion |
+| Resource utilization | Weighted attendance and data coverage |
+| Invoice issuance | Observed delay frequency and customer-cluster bootstrap |
+| Statistical inference | Spearman correlation, paired sign test and Holm adjustment |
+| Customer review | Transparent financial, invoice and data-quality flags |
+| Invoice delay likelihood | Chronological Logistic Regression evaluation against prevalence |
+| Payment delay likelihood | Data requirements and proposed modelling approach |
+| Margin forecasting | Persistence, historical mean and Ridge Regression |
+| A/B testing | Prospective invoicing experiment design and illustrative power planning |
+
+## Key findings
+
+- Gross margin was below the reported budget despite a higher margin percentage.
+- Customer concentration and negative-margin assignments highlighted review priorities.
+- The exploratory statistical tests did not reject their null hypotheses at 5%.
+- Persistence outperformed Ridge Regression on the selected development forecast metric (MAE).
+- The invoice-delay classifier requires validation on additional mature positive and negative events. Payment-delay modelling needs invoice-linked due dates and receipts.
+- The A/B test is a prospective design, not an executed intervention.
+
+## Deliverables
+
+- [Executed Jupyter notebook](Financial_MIS_Statistical_Analysis.ipynb) — data preparation, EDA, models, evaluation and interpretation.
+- [Business report](MIS_Project_Objective_Wise_Business_Report.docx) — objective-wise findings, limitations and decision recommendations.
+
+## Reproduce
+
+Create a virtual environment and install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+jupyter notebook Financial_MIS_Statistical_Analysis.ipynb
+```
+
+An authorized copy of `MIS Report 25-26.xlsx` is required beside the notebook. The original workbook is not distributed. Existing notebook outputs describe the original reporting snapshot; they are not independently reproducible without the source workbook and must not be treated as conclusions about a different dataset.
+
+A separate [synthetic financial MIS dashboard case study](https://github.com/BhagyashriLakhadive/projects/tree/main/portfolio-case-studies/mis-predictive-analytics-dashboard/) demonstrates forecasting and decision support without confidential records; it is not a reproduction of the original MIS results.
+
+## Data and limitations
+
+The raw workbook is excluded for confidentiality. Reported values are internal MIS measures, not audited financial statements. Issuance delay is not actual payment delay. Forecasting and classification results are exploratory; no causal effect, production deployment or actual A/B test is claimed.
+
+**Author:** Bhagyashri Lakhadive
